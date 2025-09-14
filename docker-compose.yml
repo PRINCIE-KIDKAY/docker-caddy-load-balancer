@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  caddy:
+    build: .
+    ports:
+      - "80:80"
+    volumes:
+      - caddy_data:/data         # persistent storage for Caddy data
+      - caddy_config:/config     # persistent storage for Caddy config/runtime
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro  # mount your local Caddyfile
+      - ./logs:/var/log/caddy    # optional: keep access/error logs
+    restart: always
+
+volumes:
+  caddy_data:
+  caddy_config:

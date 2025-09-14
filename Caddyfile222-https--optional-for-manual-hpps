@@ -1,0 +1,30 @@
+yourdomain.com {  # Replace with your actual domain
+    # Automatically handles HTTPS and SSL certificates
+    tls you@example.com   # Your email for certificate registration
+
+    reverse_proxy {
+        # List of backends (one per line)
+        to backend1:80
+        to backend2:80
+        to backend3:80
+
+        # Load balancing strategy
+        lb_policy least_conn
+
+        # Health checks
+        health_uri /health
+        health_interval 10s
+        health_timeout 3s
+        health_status 200
+    }
+
+    # Optional logging
+    log {
+        output file /var/log/caddy/access.log {
+            roll_size 10mb
+            roll_keep 5
+            roll_keep_for 336h
+        }
+        format json
+    }
+}
